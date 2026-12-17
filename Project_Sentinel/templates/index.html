@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Sentinel | Asteroid Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><a href="/">☄ Project Sentinel</a><span>AI-powered NEO classification</span></header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">NEAR-EARTH OBJECT ANALYSIS</p>
+    <h1>Understand asteroid risk<br><em>with machine learning.</em></h1>
+    <p class="intro">Enter an asteroid's characteristics to receive a classification from the trained Project Sentinel model.</p>
+  </section>
+  <section class="panel">
+    <div class="panel-title"><div><h2>Asteroid details</h2><p>Provide all four model input features.</p></div><small>PREDICT</small></div>
+    <form method="POST">
+      <div class="fields">
+        <label>Relative velocity <small>(km/h)</small><input type="number" name="relative_velocity" min="0" step="any" value="{{ request.form.get('relative_velocity', '50000') }}" required></label>
+        <label>Miss distance <small>(km)</small><input type="number" name="miss_distance" min="0" step="any" value="{{ request.form.get('miss_distance', '30000000') }}" required></label>
+        <label>Absolute magnitude<input type="number" name="absolute_magnitude" step="any" value="{{ request.form.get('absolute_magnitude', '22') }}" required></label>
+        <label>Estimated diameter <small>(km)</small><input type="number" name="estimated_diameter" min="0" step="any" value="{{ request.form.get('estimated_diameter', '0.25') }}" required></label>
+      </div>
+      <button type="submit">Predict asteroid status <b>→</b></button>
+    </form>
+    {% if error %}<div class="message error">{{ error }}</div>{% endif %}
+    {% if result %}
+    <div class="result {{ 'hazard' if result.hazardous else 'safe' }}">
+      <div><small>MODEL CLASSIFICATION</small><h3>{{ result.label }}</h3><p>Hazard-class probability: <strong>{{ "%.2f"|format(result.probability) }}%</strong></p></div>
+      <div class="result-icon">{{ "!" if result.hazardous else "✓" }}</div>
+    </div>
+    {% endif %}
+  </section>
+  <section class="cards">
+    <article><b>◈</b><h3>Four input features</h3><p>Velocity, miss distance, absolute magnitude and estimated diameter are supplied to the classifier.</p></article>
+    <article><b>◎</b><h3>Machine learning output</h3><p>View the predicted class and model probability for the hazardous class.</p></article>
+    <article><b>⌁</b><h3>Project purpose</h3><p>A student project demonstrating binary classification using NASA Near-Earth Object data.</p></article>
+  </section>
+  <p class="disclaimer">Educational demonstration only. This model output is not an official NASA assessment or a verified prediction of an asteroid impact.</p>
+</main>
+<footer>PROJECT SENTINEL · HAZARDOUS ASTEROID PREDICTION AI</footer>
+</body></html>
